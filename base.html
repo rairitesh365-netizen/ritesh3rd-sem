@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trading Bot System</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f4f6f8; margin: 0; color: #222; }
+    nav { background: #1f3a5f; padding: 14px 30px; }
+    nav a { color: #fff; text-decoration: none; margin-right: 22px; font-weight: bold; }
+    nav a:hover { text-decoration: underline; }
+    .box { max-width: 900px; margin: 25px auto; padding: 0 15px; }
+    h2 { color: #1f3a5f; }
+    table { width: 100%; border-collapse: collapse; background: #fff; margin-bottom: 25px; }
+    th, td { padding: 9px 12px; border-bottom: 1px solid #ddd; text-align: left; }
+    th { background: #e8edf3; }
+    .cards { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 25px; }
+    .card { background: #fff; padding: 14px 18px; border-radius: 6px; flex: 1; min-width: 150px;
+            box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+    .card small { color: #666; }
+    .card b { display: block; font-size: 20px; margin-top: 4px; }
+    .green { color: #0a8a3a; } .red { color: #c0392b; }
+    button { background: #1f3a5f; color: #fff; border: 0; padding: 10px 20px;
+             border-radius: 5px; font-size: 15px; cursor: pointer; }
+    button:hover { background: #2c5282; }
+    select, input { padding: 8px; font-size: 15px; border: 1px solid #bbb; border-radius: 4px; }
+    .searchbar input { width: 320px; max-width: 70%; }
+    .searchbar a { margin-left: 8px; }
+    .addform { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 25px; }
+    .dropbtn { background: #c0392b; padding: 6px 12px; font-size: 13px; }
+    .dropbtn:hover { background: #a93226; }
+    td form { margin: 0; }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="{% url 'dashboard' %}">Dashboard</a>
+    <a href="{% url 'prices' %}">Share Prices</a>
+    <a href="{% url 'trades' %}">Trade History</a>
+  </nav>
+  <div class="box">
+    {% block content %}{% endblock %}
+  </div>
+</body>
+</html>

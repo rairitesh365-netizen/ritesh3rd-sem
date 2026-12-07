@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Add a Trade</h2>
+<p><small>The price is taken automatically from the saved data for the date you choose.</small></p>
+
+{% if error %}<p class="red"><b>{{ error }}</b></p>{% endif %}
+
+<form method="post" class="addform">
+  {% csrf_token %}
+  <select name="company" required>
+    {% for c in companies %}<option value="{{ c.id }}">{{ c.symbol }}</option>{% endfor %}
+  </select>
+  <select name="action">
+    <option value="BUY">BUY</option>
+    <option value="SELL">SELL</option>
+  </select>
+  <input type="date" name="date" min="{{ min_date|date:'Y-m-d' }}" max="{{ max_date|date:'Y-m-d' }}" required>
+  <input type="number" name="quantity" min="1" placeholder="Quantity" required>
+  <button type="submit">Add Trade</button>
+</form>
+
+<h2>Trade History</h2>
+
+<form method="get" class="searchbar">
+  <input type="text" name="q" value="{{ q }}" placeholder="Search company or BUY / SELL">
+  <button type="submit">Search</button>
+  {% if q %}<a href="{% url 'trades' %}">Clear</a>{% endif %}
+</form>
+<br>
+
+{% if trades %}
+<table>
+  <tr><th>Date</th><th>Company</th><th>Action</th><th>Price</th><th>Quantity</th><th>Amount</th><th>Drop</th></tr>
+  {% for t in trades %}
+  <tr>
+    <td>{{ t.date }}</td>
+    <td>{{ t.company.symbol }}</td>
+    <td class="{% if t.action == 'BUY' %}green{% else %}red{% endif %}"><b>{{ t.action }}</b></td>
+    <td>{{ t.price|floatformat:2 }}</td>
+    <td>{{ t.quantity }}</td>
+    <td>{{ t.amount|floatformat:2 }}</td>
+    <td>
+      <form method="post" action="{% url 'drop_trade' t.id %}" onsubmit="return confirm('Drop this trade?');">
+        {% csrf_token %}
+        <button type="submit" class="dropbtn">Drop</button>
+      </form>
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+{% else %}
+<p>No trades found. Add one above, or go to the Dashboard and click <b>Run Trading Bot</b>.</p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Share Prices (last 3 months)</h2>
+
+<form method="get" class="searchbar">
+  <input type="text" name="q" value="{{ q }}" placeholder="Search company or date (e.g. TCS or 2026-11)">
+  <button type="submit">Search</button>
+  {% if q %}<a href="{% url 'prices' %}">Clear</a>{% endif %}
+</form>
+
+<p><small>Showing {{ rows|length }} of {{ total_found }} records.</small></p>
+
+<table>
+  <tr><th>Company</th><th>Date</th><th>Closing Price (Rs.)</th></tr>
+  {% for r in rows %}
+  <tr><td>{{ r.company.symbol }}</td><td>{{ r.date }}</td><td>{{ r.close|floatformat:2 }}</td></tr>
+  {% empty %}
+  <tr><td colspan="3">Nothing found.</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

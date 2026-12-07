@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Trading Bot Dashboard</h2>
+<p>Strategy: <b>Moving Average Crossover</b> (5-day average vs 20-day average).
+   Buy when the 5-day average goes above the 20-day average, sell when it goes below.</p>
+
+<form method="post" action="{% url 'run' %}">
+  {% csrf_token %}
+  <button type="submit">Run Trading Bot</button>
+  <small>(this clears old trades and lets the bot trade again)</small>
+</form>
+<br>
+
+<div class="cards">
+  <div class="card"><small>Starting Money</small><b>Rs. {{ start_cash|floatformat:2 }}</b></div>
+  <div class="card"><small>Cash Now</small><b>Rs. {{ cash|floatformat:2 }}</b></div>
+  <div class="card"><small>Shares Value</small><b>Rs. {{ holdings_value|floatformat:2 }}</b></div>
+  <div class="card"><small>Total Value</small><b>Rs. {{ total|floatformat:2 }}</b></div>
+  <div class="card"><small>Profit / Loss</small>
+    <b class="{% if profit >= 0 %}green{% else %}red{% endif %}">Rs. {{ profit|floatformat:2 }}</b></div>
+</div>
+
+<h2>Shares Held</h2>
+<table>
+  <tr><th>Company</th><th>Quantity</th><th>Last Price</th><th>Value</th></tr>
+  {% for h in holdings %}
+  <tr>
+    <td>{{ h.symbol }}</td><td>{{ h.qty }}</td>
+    <td>{{ h.last_price|floatformat:2 }}</td><td>{{ h.value|floatformat:2 }}</td>
+  </tr>
+  {% endfor %}
+</table>
+
+<h2>Trade Summary (SQL GROUP BY report)</h2>
+{% if summary %}
+<table>
+  <tr><th>Company</th><th>Action</th><th>No. of Trades</th><th>Total Amount</th></tr>
+  {% for symbol, action, count, amount in summary %}
+  <tr><td>{{ symbol }}</td><td>{{ action }}</td><td>{{ count }}</td><td>Rs. {{ amount|floatformat:2 }}</td></tr>
+  {% endfor %}
+</table>
+{% else %}
+<p>No trades yet. Click <b>Run Trading Bot</b> to start.</p>
+{% endif %}
+{% endblock %}
